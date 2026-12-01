@@ -1,0 +1,27 @@
+## Agentic Quote Pipeline (sample)
+
+A small, self-contained example of a pattern I use in production: turning unstructured inbound requests (customer emails) into structured, validated records in a backend system (ERP/CRM), end to end, with no human touch on the common path.
+
+This repo is a clean-room recreation of the architecture behind a production system I built and operate (processing 800+ real quote requests, ~75% fully automated, integrated with SAP Business One). The code here uses fictional data and a mocked ERP client, no company, customer, or employee data of any kind.
+
+### Architecture
+
+inbound request (email/text) -> parser.py (extracts structured line items; rules-based here, an LLM call in production) -> duplicate_cache.py (has this exact request already been processed?) -> pipeline.py (orchestrates confidence routing, dedup, create, log) -> erp_client.py (mocked ERP/SAP-style client with retry and backoff) -> logger.py (structured run log plus a simple alerting hook)
+
+### What is production-grade here
+
+- Idempotency and duplicate detection (duplicate_cache.py)
+- Confidence-based routing (pipeline.py)
+- Structured logging (logger.py)
+- Retries with backoff at the integration boundary (erp_client.py)
+- Self-tests run before every scheduled execution (tests/test_pipeline.py)
+
+### Run it
+
+pip install -r requirements.txt
+python -m pytest tests/
+python demo.py
+
+### What this is not
+
+This is not the production code. It contains no real business logic specific to any employer, no customer data, and no credentials. It exists to show the pattern, for anyone evaluating how I think about building automation that has to run unattended and be trusted.
