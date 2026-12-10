@@ -42,4 +42,4 @@ This is not the production code. It contains no real business logic specific to 
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+All rights reserved — see [LICENSE](LICENSE). This is a public portfolio demo; viewing is welcome, but reuse requires permission.
