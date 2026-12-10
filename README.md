@@ -1,5 +1,9 @@
 # Agentic Quote Pipeline (sample)
 
+Turns unstructured inbound quote requests into structured, validated ERP records with no human touch on the common path.
+
+## Overview
+
 A small, self-contained example of a pattern I use in production: turning unstructured inbound requests (customer emails) into structured, validated records in a backend system (ERP/CRM), end to end, with no human touch on the common path.
 
 This repo is a clean-room recreation of the architecture behind a production system I built and operate (processing 878 real quote requests, 74% fully zero-touch, integrated with SAP Business One via its DI API and Outlook via COM automation). The code here uses fictional data and a mocked ERP client, no company, customer, or employee data of any kind.
@@ -12,13 +16,17 @@ inbound request (email/text) -> `parser.py` (extracts structured line items; rul
 
 In production, step 3 ("Match customer") also handles first-time customers end to end — creating the business-partner record and contact automatically when no match is found — and credentials are never hard-coded: the SAP password is loaded from a secured local settings store at runtime.
 
-## What is production-grade here
+## Key features (what's production-grade here)
 
 - Idempotency and duplicate detection (`duplicate_cache.py`)
 - Confidence-based routing (`pipeline.py`)
 - Structured logging (`logger.py`)
 - Retries with backoff at the integration boundary (`erp_client.py`)
 - Self-tests run before every scheduled execution (`tests/test_pipeline.py`)
+
+## Tech stack
+
+Python 3, standard library only (no external runtime dependencies). `pytest` for tests. Mocked ERP/SAP-style client in place of the real SAP Business One DI API integration used in production.
 
 ## Run it
 
