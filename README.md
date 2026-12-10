@@ -6,7 +6,7 @@ Turns unstructured inbound quote requests into structured, validated ERP records
 
 A small, self-contained example of a pattern I use in production: turning unstructured inbound requests (customer emails) into structured, validated records in a backend system (ERP/CRM), end to end, with no human touch on the common path.
 
-This repo is a clean-room recreation of the architecture behind a production system I built and operate (processing 878 real quote requests, 74% fully zero-touch, integrated with SAP Business One via its DI API and Outlook via COM automation). The code here uses fictional data and a mocked ERP client, no company, customer, or employee data of any kind.
+This repo is a clean-room recreation of the architecture behind a production system I built and operate — handling a substantial and growing volume of real quote requests, with the large majority going through fully zero-touch, integrated with SAP Business One via its DI API and Outlook via COM automation. The code here uses fictional data and a mocked ERP client, no company, customer, or employee data of any kind.
 
 ## Architecture
 
